@@ -1,0 +1,515 @@
+#yt-live-tr-overlay {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  pointer-events: none;
+  width: min(88%, 960px);
+  display: none;
+  transition: opacity 0.25s ease;
+}
+
+#yt-live-tr-overlay.pos-bottom { bottom: 68px; top: auto; }
+#yt-live-tr-overlay.pos-middle { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+#yt-live-tr-overlay.pos-top { top: 28px; bottom: auto; }
+
+#yt-live-tr-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+#yt-live-tr-overlay.faded {
+  opacity: 0.35;
+}
+
+.html5-video-player.yt-tr-hide-native .ytp-caption-window-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Chrome tabCapture aktifken gerçek tam ekran görünümü */
+html.yt-tr-fs,
+body.yt-tr-fs {
+  overflow: hidden !important;
+}
+
+body.yt-tr-fs #masthead-container,
+body.yt-tr-fs ytd-mini-guide-renderer,
+body.yt-tr-fs tp-yt-app-drawer {
+  display: none !important;
+}
+
+body.yt-tr-fs ytd-watch-flexy,
+body.yt-tr-fs #columns,
+body.yt-tr-fs #primary,
+body.yt-tr-fs #primary-inner,
+body.yt-tr-fs #player,
+body.yt-tr-fs #player-container-outer,
+body.yt-tr-fs #player-container-inner,
+body.yt-tr-fs #player-container,
+body.yt-tr-fs ytd-player {
+  transform: none !important;
+  contain: none !important;
+  overflow: visible !important;
+  position: static !important;
+}
+
+body.yt-tr-fs .html5-video-player {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483640 !important;
+  background: #000000 !important;
+}
+
+body.yt-tr-fs .html5-video-player video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.yt-tr-box {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  border-radius: 10px;
+  padding: 4px 12px;
+  text-align: center;
+}
+
+.yt-tr-orig {
+  font-size: 14px;
+  font-weight: 700;
+  color: #cbd5e1;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.98),
+    0 0 3px rgba(0, 0, 0, 0.98);
+}
+
+.yt-tr-trans {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.3;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.98),
+    0 0 4px rgba(0, 0, 0, 0.98),
+    0 1px 2px rgba(0, 0, 0, 1);
+}
+
+/* =========================================================
+   YouTube Player Control Bar Button (CCDub-style)
+   ========================================================= */
+.ytp-button.yt-tr-player-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 40px;
+  height: 100%;
+  padding: 0;
+  vertical-align: top;
+}
+
+.yt-tr-logo-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.9;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.yt-tr-player-btn:hover .yt-tr-logo-icon {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.yt-tr-player-btn.is-active .yt-tr-logo-icon {
+  opacity: 1;
+  border-color: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
+}
+
+.yt-tr-player-btn.is-dubbing::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fde047;
+}
+
+/* =========================================================
+   In-Player Quick Settings Popover
+   ========================================================= */
+#yt-tr-player-menu {
+  position: absolute;
+  right: 14px;
+  bottom: 62px;
+  width: 296px;
+  background: rgba(18, 18, 22, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #f1f5f9;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12.5px;
+  z-index: 2147483647;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  display: none;
+}
+
+#yt-tr-player-menu.open {
+  display: block;
+}
+
+.yt-tr-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-tr-menu-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.yt-tr-menu-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-tr-menu-badge {
+  background: #0284c7;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.yt-tr-menu-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+.yt-tr-menu-close:hover {
+  color: #ffffff;
+}
+
+.yt-tr-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.yt-tr-menu-row label {
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.yt-tr-menu-cat {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.yt-tr-menu-cat summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.yt-tr-menu-cat summary::-webkit-details-marker { display: none; }
+.yt-tr-menu-cat summary::after {
+  content: '▸';
+  font-size: 11px;
+  color: #94a3b8;
+  transition: transform 0.15s ease;
+}
+
+.yt-tr-menu-cat[open] summary::after {
+  transform: rotate(90deg);
+  color: #38bdf8;
+}
+
+.yt-tr-menu-cat-body {
+  padding: 6px 10px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yt-tr-menu-select {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  max-width: 145px;
+}
+
+.yt-tr-menu-select option {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.yt-tr-menu-range {
+  width: 125px;
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+
+.yt-tr-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.yt-tr-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.yt-tr-slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.yt-tr-slider::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.yt-tr-switch input:checked + .yt-tr-slider {
+  background: #0284c7;
+}
+
+.yt-tr-switch input:checked + .yt-tr-slider::before {
+  transform: translateX(16px);
+}
+
+.yt-tr-menu-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-tr-btn-primary {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yt-tr-btn-primary:hover {
+  background: #0369a1;
+}
+
+.yt-tr-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yt-tr-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+   YouTube Transcript Side Panel (Altyazı Tam Metni)
+   ========================================================= */
+#yt-tr-side-panel {
+  background: var(--yt-spec-raised-background, #18181b);
+  color: var(--yt-spec-text-primary, #f1f5f9);
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  display: none;
+}
+
+#yt-tr-side-panel.open {
+  display: block;
+}
+
+.yt-tr-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
+}
+
+.yt-tr-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.yt-tr-panel-count {
+  font-size: 11.5px;
+  color: var(--yt-spec-text-secondary, #94a3b8);
+  font-weight: 600;
+}
+
+.yt-tr-panel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.08));
+}
+
+.yt-tr-panel-search {
+  flex: 1;
+  background: var(--yt-spec-additive-background, rgba(255, 255, 255, 0.07));
+  color: var(--yt-spec-text-primary, #f1f5f9);
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+}
+
+.yt-tr-panel-search:focus {
+  border-color: #0284c7;
+}
+
+.yt-tr-pill-btn {
+  background: var(--yt-spec-additive-background, rgba(255, 255, 255, 0.08));
+  color: var(--yt-spec-text-secondary, #cbd5e1);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.yt-tr-pill-btn.active {
+  background: rgba(2, 132, 199, 0.22);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.yt-tr-panel-list {
+  max-height: 410px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.yt-tr-panel-item {
+  display: flex;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+  border-left: 3px solid transparent;
+}
+
+.yt-tr-panel-item:hover {
+  background: var(--yt-spec-additive-background, rgba(255, 255, 255, 0.06));
+}
+
+.yt-tr-panel-item.active {
+  background: rgba(2, 132, 199, 0.16);
+  border-left-color: #0284c7;
+}
+
+.yt-tr-panel-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #60a5fa;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.yt-tr-panel-text {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--yt-spec-text-primary, #e2e8f0);
+}
+
+.yt-tr-panel-sub {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--yt-spec-text-secondary, #94a3b8);
+  margin-top: 2px;
+}
+
+.yt-tr-panel-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--yt-spec-text-secondary, #94a3b8);
+}
