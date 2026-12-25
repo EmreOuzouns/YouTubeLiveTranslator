@@ -20,9 +20,11 @@ flowchart LR
     WGPU --> UI
 ```
 
-- **Smart Auto (`Akıllı Otomatik`):** Fetches timestamped transcripts on normal videos and translates 8 cues ahead of playback. On live streams or videos without captions, it switches to `tabCapture` audio translation (uses the local GPU server if running, otherwise Browser AI).
-- **Browser AI (`Tarayıcı İçi`):** Runs Whisper inside Chrome's `offscreen` document via WebGPU (with WASM `q8` fallback). Requires no Python setup.
-- **Local GPU (`Yerel GPU`):** Streams 16 kHz mono PCM16 audio over localhost WebSocket (`127.0.0.1:8095`) to a FastAPI server with Silero VAD, LocalAgreement-2 streaming, and CUDA FP16 translation (~150 to 260 ms latency on supported GPUs).
+Smart Auto (`Akıllı Otomatik`) fetches timestamped transcripts on normal videos and translates 8 cues ahead of playback. On live streams or videos without captions, it uses `tabCapture` audio translation and picks the local GPU server if running, falling back to Browser AI.
+
+Browser AI (`Tarayıcı İçi`) runs Whisper inside Chrome's `offscreen` document via WebGPU or WASM `q8`. It needs no Python setup.
+
+Local GPU (`Yerel GPU`) streams 16 kHz mono PCM16 audio over localhost WebSocket (`127.0.0.1:8095`) to a FastAPI server with Silero VAD, LocalAgreement-2 streaming, and CUDA FP16 translation (~150 to 260 ms latency on supported GPUs).
 
 ## Privacy
 
@@ -74,9 +76,9 @@ tests/
    ```bash
    git clone https://github.com/EmreOuzouns/YouTubeLiveTranslator.git
    ```
-2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension/` folder.
-4. Open a YouTube video or live stream, click the **LEO** icon, and press **Başlat**.
+2. Open `chrome://extensions` in Chrome and turn on Developer mode.
+3. Click Load unpacked and choose the `extension/` folder.
+4. Open a YouTube video or live stream, click the LEO icon, and press Başlat.
 
 ### With local NVIDIA GPU server
 ```powershell
@@ -99,9 +101,9 @@ python -m unittest discover -s tests -v
 
 ## Technical notes
 
-- Normal videos use a `+0.12s` lookahead offset so translated cues appear on time with speech.
-- `StreamingSession` evaluates a sliding window every `0.50s` with Silero VAD (`threshold=0.5`, `beam_size=2`, `condition_on_previous_text=False`) and clears text after `0.45s` of silence to avoid repetition loops.
-- Browser AI keeps a `0.8s` audio overlap (`OVERLAP_SAMPLES = 12800`) and deduplicates repeated boundary words between chunks.
+- Normal videos use a `+0.12s` lookahead offset for translated cues.
+- `StreamingSession` checks a sliding window every `0.50s` with Silero VAD (`threshold=0.5`, `beam_size=2`, `condition_on_previous_text=False`) and clears text after `0.45s` of silence.
+- Browser AI keeps a `0.8s` audio overlap (`OVERLAP_SAMPLES = 12800`) and drops repeated words at chunk boundaries.
 
 ## License
 
