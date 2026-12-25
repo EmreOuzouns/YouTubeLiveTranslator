@@ -1,3 +1,5 @@
+[English](README.md) | [Türkçe](README.tr.md)
+
 # YouTubeLiveTranslator (LEO)
 
 ![CI](https://github.com/EmreOuzouns/YouTubeLiveTranslator/actions/workflows/ci.yml/badge.svg)
