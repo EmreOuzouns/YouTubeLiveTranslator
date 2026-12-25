@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-extension:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install lightweight test dependencies
+        run: pip install numpy fastapi uvicorn httpx websockets
+
+      - name: Run backend unit and WebSocket tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate extension manifest and JS syntax
+        run: |
+          python -c "import json; json.load(open('extension/manifest.json', encoding='utf-8'))"
+          for f in extension/*.js; do node --check "$f"; done

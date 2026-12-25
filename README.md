@@ -1,5 +1,7 @@
 # YouTubeLiveTranslator (LEO)
 
+![CI](https://github.com/EmreOuzouns/YouTubeLiveTranslator/actions/workflows/ci.yml/badge.svg)
+
 Real-time subtitle translation and optional voice dubbing for YouTube videos and live streams. The project has two parts: a Chrome Manifest V3 extension that runs directly in the browser, and an optional local FastAPI server that uses CUDA (`faster-whisper` and `Helsinki-NLP/opus-mt`) for lower latency on live streams.
 
 No account or paid API key is needed.
